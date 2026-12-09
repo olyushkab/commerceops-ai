@@ -1,0 +1,16 @@
+merchant_id,merchant_name,country,account_status
+M001,Space Inc,US,suspended
+M002,Planet Inc,DE,closed
+M003,Planet Inc,UK,closed
+M004,Space Inc,US,active
+M005,Baloon Inc,UK,suspended
+M006,Happiness Inc,DE,active
+M007,Space Inc,IT,closed
+M008,Happiness Inc,IT,suspended
+M009,Planet Inc,UK,active
+M010,Happiness Inc,UK,closed
+M011,Space Inc,DE,active
+M012,Planet Inc,IT,active
+M013,Space Inc,UK,closed
+M014,Baloon Inc,CA,active
+M015,Planet Inc,DE,suspended
