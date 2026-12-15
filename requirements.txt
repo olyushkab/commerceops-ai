@@ -1,3 +1,5 @@
 pandas
 jupyter
 python-dotenv
+psycopg[binary]
+pytest
