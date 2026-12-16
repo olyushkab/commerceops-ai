@@ -3,3 +3,8 @@ jupyter
 python-dotenv
 psycopg[binary]
 pytest
+fastapi
+uvicorn
+pydantic
+requests
+httpx

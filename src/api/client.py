@@ -1,0 +1,32 @@
+import requests
+
+BASE_URL = "http://127.0.0.1:8000"
+
+def execute_request(endpoint: str):
+    url = f"{BASE_URL}{endpoint}"
+    response = requests.get(url, timeout=10)
+    response.raise_for_status()
+    return response.json()
+
+def fetch_merchant(merchant_id: str):
+    return execute_request(f"/merchants/{merchant_id}")
+
+def fetch_shipment(shipment_id: str):
+    return execute_request(f"/shipments/{shipment_id}")
+
+def fetch_inventory(shipment_id: str):
+    return execute_request(f"/inventory/{shipment_id}")
+
+def fetch_missing_inventory(shipment_id: str):
+    return execute_request(f"/shipments/{shipment_id}/missing")
+
+def fetch_merchant_shipments(merchant_id: str):
+    return execute_request(f"/merchants/{merchant_id}/shipments")
+
+
+if __name__ == "__main__":
+    print(fetch_merchant("M001"))
+    print(fetch_shipment("SHP001"))
+    print(fetch_inventory("SHP001"))
+    print(fetch_missing_inventory("SHP001"))
+    print(fetch_merchant_shipments("M001"))
