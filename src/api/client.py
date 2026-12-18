@@ -23,6 +23,14 @@ def fetch_missing_inventory(shipment_id: str):
 def fetch_merchant_shipments(merchant_id: str):
     return execute_request(f"/merchants/{merchant_id}/shipments")
 
+def fetch_listing(product_id: str):
+    return execute_request(f"/listings/{product_id}")
+
+def fetch_merchant_listings(merchant_id: str):
+    return execute_request(
+        f"/merchants/{merchant_id}/listings"
+    )
+
 
 if __name__ == "__main__":
     print(fetch_merchant("M001"))
@@ -30,3 +38,5 @@ if __name__ == "__main__":
     print(fetch_inventory("SHP001"))
     print(fetch_missing_inventory("SHP001"))
     print(fetch_merchant_shipments("M001"))
+    print(fetch_listing("P001"))
+    print(fetch_merchant_listings("M001"))

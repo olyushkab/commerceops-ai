@@ -29,3 +29,12 @@ class MerchantShipmentResponse(BaseModel):
     product_name: str
     warehouse_id: str
     quantity_shipped: int
+
+class ListingResponse(BaseModel):
+    listing_id: str
+    product_id: str
+    listing_status: str
+    suppression_reason: str | None
+
+class MerchantListingResponse(ListingResponse):
+    product_name: str

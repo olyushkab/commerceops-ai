@@ -59,6 +59,38 @@ def generate_inventory(shipments):
         inventory_records.append(record)
     return inventory_records
 
+def generate_listings(products: list) -> list:
+    listings = []
+
+    suppression_reasons = [
+        "missing_image",
+        "invalid_product_title",
+        "missing_product_description",
+        "restricted_product"
+    ]
+
+    for i, product in enumerate(products):
+        listing_status = (
+            "active" if random.random() < 0.7 else "inactive"
+        )
+
+        suppression_reason = (
+            random.choice(suppression_reasons)
+            if listing_status == "inactive"
+            else None
+        )
+
+        listing = {
+            "listing_id": f"L{i+1:03d}",
+            "product_id": product["product_id"],
+            "listing_status": listing_status,
+            "suppression_reason": suppression_reason
+        }
+
+        listings.append(listing)
+
+    return listings
+
 def export_to_csv(records,filename):
     df = pd.DataFrame(records)
     file_path = f"data/raw/{filename}"
@@ -69,8 +101,10 @@ synthetic_merchants = generate_merchants(15)
 products = generate_products(30,synthetic_merchants)
 shipments = generate_shipments(50,products)
 inventory = generate_inventory(shipments)
+listings = generate_listings(products)
 
 export_to_csv(synthetic_merchants,"merchants.csv")
 export_to_csv(products,"products.csv")
 export_to_csv(shipments,"shipments.csv")
 export_to_csv(inventory,"inventory.csv")
+export_to_csv(listings, "listings.csv")

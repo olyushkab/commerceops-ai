@@ -77,11 +77,48 @@ def load_inventory():
         cursor.close()
         connection.close()
  
+def load_listings():
+    df = pd.read_csv("data/processed/listings.csv")
+    connection = get_connection()
+    cursor = connection.cursor()
 
+    try:
+        for _, row in df.iterrows():
+            cursor.execute(
+                """
+                INSERT INTO listings (
+                    listing_id,
+                    product_id,
+                    listing_status,
+                    suppression_reason
+                )
+                VALUES (%s, %s, %s, %s)
+                ON CONFLICT DO NOTHING
+                """,
+                (
+                    row["listing_id"],
+                    row["product_id"],
+                    row["listing_status"],
+                    None if pd.isna(row["suppression_reason"])
+                    else row["suppression_reason"]
+                )
+            )
+
+        connection.commit()
+        print("Listings loaded successfully")
+
+    except Exception:
+        connection.rollback()
+        raise
+
+    finally:
+        cursor.close()
+        connection.close()
 
 if __name__ == "__main__":
     load_merchants()
     load_products()
     load_shipments()
     load_inventory()
+    load_listings()
     print("All data loaded successfully!")

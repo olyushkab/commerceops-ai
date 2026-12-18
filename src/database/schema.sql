@@ -30,6 +30,20 @@ CREATE table inventory(
     quantity_received INTEGER NOT NULL CHECK(quantity_received>=0)
 );
 
+CREATE TABLE listings (
+    listing_id TEXT PRIMARY KEY,
+    product_id TEXT NOT NULL UNIQUE REFERENCES products(product_id),
+    listing_status TEXT NOT NULL CHECK (
+        listing_status IN ('active', 'inactive')
+    ),
+    suppression_reason TEXT,
+    CHECK (
+        (listing_status = 'active' AND suppression_reason IS NULL)
+        OR
+        (listing_status = 'inactive' AND suppression_reason IS NOT NULL)
+    )
+);
+
 -- Grant the application user access to the public schema
 GRANT USAGE ON SCHEMA public TO commerceops_app;
 

@@ -7,13 +7,18 @@ from src.tools.inventory_tools import (
     calculate_missing_inventory,
     get_merchant_shipments
 )
-
+from src.tools.listing_tools import (
+    get_listing,
+    get_merchant_listings
+)
 from src.api.models import (
     MerchantResponse,
     ShipmentResponse,
     InventoryResponse,
     MissingInventoryResponse,
-    MerchantShipmentResponse
+    MerchantShipmentResponse,
+    ListingResponse,
+    MerchantListingResponse
 )
 
 app = FastAPI(title="CommerceOps AI", version="1.0.0")
@@ -80,3 +85,27 @@ def retrieve_merchant_shipments(merchant_id: str):
     result = get_merchant_shipments(merchant_id)
 
     return result
+
+@app.get("/listings/{product_id}",
+         response_model=ListingResponse)
+def retrieve_listing(product_id: str):
+    result = get_listing(product_id)
+
+    if result is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Listing not found"
+        )
+
+    return result
+
+@app.get("/merchants/{merchant_id}/listings",
+         response_model=list[MerchantListingResponse])
+def retrieve_merchant_listings(merchant_id: str):
+    if get_merchant(merchant_id) is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Merchant not found"
+        )
+
+    return get_merchant_listings(merchant_id)
