@@ -10,3 +10,5 @@ requests
 httpx
 sentence-transformers
 chromadb
+boto3
+botocore[crt]
