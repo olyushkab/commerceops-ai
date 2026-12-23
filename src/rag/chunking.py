@@ -29,17 +29,24 @@ def overlapping_chunking(text: str, chunk_size: int = 300, overlap: int = 50) ->
 
 
 def section_based_chunking(text: str) -> list:
-    sections = []
+    chunks = []
+
     current_section = "Introduction"
     current_lines = []
-    lines = text.splitlines()
 
-    for line in lines:
+    for line in text.splitlines():
+
+        # Skip document titles
+        if line.startswith("# "):
+            continue
+
+        # Detect a new section
         if line.startswith("## "):
+
             content = "\n".join(current_lines).strip()
 
             if content:
-                sections.append({
+                chunks.append({
                     "section": current_section,
                     "content": content
                 })
@@ -50,15 +57,16 @@ def section_based_chunking(text: str) -> list:
         else:
             current_lines.append(line)
 
+    # Save the final section
     content = "\n".join(current_lines).strip()
 
     if content:
-        sections.append({
+        chunks.append({
             "section": current_section,
             "content": content
         })
 
-    return sections
+    return chunks
 
 
 if __name__ == "__main__":

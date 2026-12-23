@@ -1,0 +1,134 @@
+[
+    {
+        "id": "Q001",
+        "question": "What are the product title requirements?",
+        "expected_source": "product_title.md",
+        "expected_sections": ["Requirements"],
+        "expected_facts": [
+            "10 to 150 characters",
+            "Accurately describe the product",
+            "No promotional phrases"
+        ]
+    },
+    {
+        "id": "Q002",
+        "question": "How do I reactivate a listing with an invalid product title?",
+        "expected_source": "product_title.md",
+        "expected_sections": ["Requirements", "Resolution Steps"],
+        "expected_facts": [
+            "Update the product title",
+            "Save and submit the listing",
+            "24 hours"
+        ]
+    },
+    {
+        "id": "Q003",
+        "question": "My listing is still inactive 24 hours after correcting the title. What should I do?",
+        "expected_source": "product_title.md",
+        "expected_sections": ["Escalation"],
+        "expected_facts": [
+            "Contact merchant support",
+            "Product ID",
+            "Updated title"
+        ]
+    },
+    {
+        "id": "Q004",
+        "question": "What are the marketplace image requirements?",
+        "expected_source": "product_images.md",
+        "expected_sections": ["Requirements"],
+        "expected_facts": [
+            "JPEG or PNG",
+            "1000 x 1000 pixels",
+            "White background",
+            "No watermarks"
+        ]
+    },
+    {
+        "id": "Q005",
+        "question": "How do I reactivate a listing with a missing image?",
+        "expected_source": "product_images.md",
+        "expected_sections": ["Requirements", "Resolution Steps"],
+        "expected_facts": [
+            "Upload a compliant image",
+            "Save and submit the listing",
+            "12 hours"
+        ]
+    },
+    {
+        "id": "Q006",
+        "question": "My listing is still inactive 12 hours after uploading an image. What should I do?",
+        "expected_source": "product_images.md",
+        "expected_sections": ["Escalation"],
+        "expected_facts": [
+            "Contact merchant support",
+            "Product ID",
+            "Image URL"
+        ]
+    },
+    {
+        "id": "Q007",
+        "question": "What information must a product description contain?",
+        "expected_source": "product_description.md",
+        "expected_sections": ["Requirements"],
+        "expected_facts": [
+            "At least 50 characters",
+            "Product features",
+            "Relevant dimensions, materials and specifications"
+        ]
+    },
+    {
+        "id": "Q008",
+        "question": "How can I fix a listing suppressed because of a missing product description?",
+        "expected_source": "product_description.md",
+        "expected_sections": ["Requirements", "Resolution Steps"],
+        "expected_facts": [
+            "Update the product description",
+            "Save and submit the listing",
+            "24 hours"
+        ]
+    },
+    {
+        "id": "Q009",
+        "question": "Can I include external website links in my product description?",
+        "expected_source": "product_description.md",
+        "expected_sections": ["Requirements"],
+        "expected_facts": [
+            "External website links are prohibited"
+        ]
+    },
+    {
+        "id": "Q010",
+        "question": "Can I sell dietary supplements on the marketplace?",
+        "expected_source": "restricted_products.md",
+        "expected_sections": ["Requirements"],
+        "expected_facts": [
+            "Additional approval required",
+            "Compliance certificates",
+            "Regulatory documentation"
+        ]
+    },
+    {
+        "id": "Q011",
+        "question": "How can I reactivate a listing suppressed because it is a restricted product?",
+        "expected_source": "restricted_products.md",
+        "expected_sections": ["Requirements", "Resolution Steps"],
+        "expected_facts": [
+            "Submit compliance documentation",
+            "Obtain approval",
+            "Five business days"
+        ]
+    },
+    {
+        "id": "Q012",
+        "question": "Which product categories require additional approval?",
+        "expected_source": "restricted_products.md",
+        "expected_sections": ["Requirements"],
+        "expected_facts": [
+            "Medical devices",
+            "Dietary supplements",
+            "Hazardous materials",
+            "Age-restricted products"
+        ]
+    }
+]

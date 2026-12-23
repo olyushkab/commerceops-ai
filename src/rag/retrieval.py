@@ -5,14 +5,14 @@ from src.rag.embeddings import (
 )
 
 
-def retrieve_chunks(query: str, model, top_k: int = 3) -> dict:
+def retrieve_chunks(query, model, top_k=3, source=None):
     collection = get_collection()
-
     query_embedding = generate_embedding(query, model)
 
     results = collection.query(
         query_embeddings=[query_embedding],
         n_results=top_k,
+        where={"source": source} if source else None,
         include=["documents", "metadatas", "distances"]
     )
 
@@ -41,15 +41,28 @@ def format_results(results: dict) -> list:
     return formatted_results
 
 
-def search_policies(query: str, model, top_k: int = 3) -> list:
-    results = retrieve_chunks(query, model, top_k)
-
+def search_policies(query, model, top_k=3, source=None):
+    results = retrieve_chunks(query, model, top_k, source)
     return format_results(results)
 
 
 if __name__ == "__main__":
     model = load_embedding_model()
 
+    # Test metadata filtering
+    results = search_policies(
+        "How do I reactivate my listing?",
+        model,
+        top_k=3,
+        source="product_title.md"
+    )
+
+    print("\n--- FILTERED SEARCH ---")
+
+    for result in results:
+        print(result["source"], result["section"])
+
+    # Test general semantic search
     queries = [
         "How do I reactivate a listing with a missing image?",
         "What are the product title requirements?",

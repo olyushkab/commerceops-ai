@@ -1,0 +1,567 @@
+{
+    "top_k": 3,
+    "summary": {
+        "total_questions": 12,
+        "mean_precision": 0.27777777777777773,
+        "mean_recall": 0.75,
+        "mrr": 0.7361111111111112
+    },
+    "individual_results": [
+        {
+            "id": "Q001",
+            "question": "What are the product title requirements?",
+            "expected_source": "product_title.md",
+            "expected_sections": [
+                "Requirements"
+            ],
+            "retrieved_chunks": [
+                {
+                    "chunk_id": "product_title_002",
+                    "content": "- Product titles must contain between 10 and 150 characters.\n- Titles must accurately describe the product.\n- Titles must include the brand and product type when applicable.\n- Promotional phrases, excessive capitalization and special symbols are prohibited.",
+                    "source": "product_title.md",
+                    "character_count": 257,
+                    "chunk_index": 2,
+                    "document_id": "product_title",
+                    "section": "Requirements",
+                    "distance": 0.2375725507736206,
+                    "similarity": 0.7624274492263794
+                },
+                {
+                    "chunk_id": "product_title_001",
+                    "content": "# Product Title Policy",
+                    "chunk_index": 1,
+                    "document_id": "product_title",
+                    "character_count": 22,
+                    "source": "product_title.md",
+                    "section": "Introduction",
+                    "distance": 0.356661856174469,
+                    "similarity": 0.643338143825531
+                },
+                {
+                    "chunk_id": "product_description_002",
+                    "content": "- Product descriptions must contain at least 50 characters.\n- Descriptions must accurately explain product features.\n- Relevant dimensions, materials and specifications must\n  be included when applicable.\n- External website links and misleading claims are prohibited.",
+                    "character_count": 267,
+                    "source": "product_description.md",
+                    "section": "Requirements",
+                    "chunk_index": 2,
+                    "document_id": "product_description",
+                    "distance": 0.4152543544769287,
+                    "similarity": 0.5847456455230713
+                }
+            ],
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "Q002",
+            "question": "How do I reactivate a listing with an invalid product title?",
+            "expected_source": "product_title.md",
+            "expected_sections": [
+                "Requirements",
+                "Resolution Steps"
+            ],
+            "retrieved_chunks": [
+                {
+                    "chunk_id": "product_title_005",
+                    "content": "If the listing remains inactive after 24 hours, contact\nmerchant support with the product ID and updated title.",
+                    "section": "Escalation",
+                    "document_id": "product_title",
+                    "chunk_index": 5,
+                    "source": "product_title.md",
+                    "character_count": 111,
+                    "distance": 0.36630088090896606,
+                    "similarity": 0.6336991190910339
+                },
+                {
+                    "chunk_id": "product_title_004",
+                    "content": "1. Open the product listing editor.\n2. Update the title to comply with the requirements.\n3. Save and submit the listing for review.\n4. Allow up to 24 hours for reactivation.",
+                    "document_id": "product_title",
+                    "chunk_index": 4,
+                    "section": "Resolution Steps",
+                    "character_count": 173,
+                    "source": "product_title.md",
+                    "distance": 0.37265467643737793,
+                    "similarity": 0.6273453235626221
+                },
+                {
+                    "chunk_id": "product_title_003",
+                    "content": "Listings are suppressed with the reason invalid_product_title\nwhen the title violates any of the requirements above.",
+                    "section": "Suppression Criteria",
+                    "chunk_index": 3,
+                    "source": "product_title.md",
+                    "document_id": "product_title",
+                    "character_count": 116,
+                    "distance": 0.3834391236305237,
+                    "similarity": 0.6165608763694763
+                }
+            ],
+            "precision": 0.3333333333333333,
+            "recall": 0.5,
+            "reciprocal_rank": 0.5
+        },
+        {
+            "id": "Q003",
+            "question": "My listing is still inactive 24 hours after correcting the title. What should I do?",
+            "expected_source": "product_title.md",
+            "expected_sections": [
+                "Escalation"
+            ],
+            "retrieved_chunks": [
+                {
+                    "chunk_id": "product_title_005",
+                    "content": "If the listing remains inactive after 24 hours, contact\nmerchant support with the product ID and updated title.",
+                    "character_count": 111,
+                    "section": "Escalation",
+                    "source": "product_title.md",
+                    "document_id": "product_title",
+                    "chunk_index": 5,
+                    "distance": 0.30963051319122314,
+                    "similarity": 0.6903694868087769
+                },
+                {
+                    "chunk_id": "product_title_004",
+                    "content": "1. Open the product listing editor.\n2. Update the title to comply with the requirements.\n3. Save and submit the listing for review.\n4. Allow up to 24 hours for reactivation.",
+                    "character_count": 173,
+                    "document_id": "product_title",
+                    "chunk_index": 4,
+                    "source": "product_title.md",
+                    "section": "Resolution Steps",
+                    "distance": 0.3458707928657532,
+                    "similarity": 0.6541292071342468
+                },
+                {
+                    "chunk_id": "product_description_005",
+                    "content": "If the listing remains inactive after 24 hours, contact\nmerchant support with the product ID and updated description.",
+                    "chunk_index": 5,
+                    "document_id": "product_description",
+                    "section": "Escalation",
+                    "source": "product_description.md",
+                    "character_count": 117,
+                    "distance": 0.4533612132072449,
+                    "similarity": 0.5466387867927551
+                }
+            ],
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "Q004",
+            "question": "What are the marketplace image requirements?",
+            "expected_source": "product_images.md",
+            "expected_sections": [
+                "Requirements"
+            ],
+            "retrieved_chunks": [
+                {
+                    "chunk_id": "product_images_002",
+                    "content": "- Every listing must contain at least one product image.\n- Images must be in JPEG or PNG format.\n- Images must be at least 1000 by 1000 pixels.\n- The main image must have a white background.\n- The product must occupy at least 80% of the main image.\n- Watermarks and promotional text are prohibited.",
+                    "source": "product_images.md",
+                    "document_id": "product_images",
+                    "chunk_index": 2,
+                    "character_count": 298,
+                    "section": "Requirements",
+                    "distance": 0.31911730766296387,
+                    "similarity": 0.6808826923370361
+                },
+                {
+                    "chunk_id": "product_images_001",
+                    "content": "# Product Image Policy",
+                    "document_id": "product_images",
+                    "chunk_index": 1,
+                    "source": "product_images.md",
+                    "character_count": 22,
+                    "section": "Introduction",
+                    "distance": 0.42483413219451904,
+                    "similarity": 0.575165867805481
+                },
+                {
+                    "chunk_id": "product_images_004",
+                    "content": "1. Prepare an image that meets all requirements.\n2. Upload the image through the listing editor.\n3. Save and submit the listing for review.\n4. Allow up to 12 hours for image processing and reactivation.",
+                    "document_id": "product_images",
+                    "section": "Resolution Steps",
+                    "chunk_index": 4,
+                    "character_count": 202,
+                    "source": "product_images.md",
+                    "distance": 0.46787410974502563,
+                    "similarity": 0.5321258902549744
+                }
+            ],
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "Q005",
+            "question": "How do I reactivate a listing with a missing image?",
+            "expected_source": "product_images.md",
+            "expected_sections": [
+                "Requirements",
+                "Resolution Steps"
+            ],
+            "retrieved_chunks": [
+                {
+                    "chunk_id": "product_images_005",
+                    "content": "If the listing remains inactive after 12 hours, contact\nmerchant support with the product ID and image URL.",
+                    "document_id": "product_images",
+                    "section": "Escalation",
+                    "source": "product_images.md",
+                    "chunk_index": 5,
+                    "character_count": 107,
+                    "distance": 0.39778047800064087,
+                    "similarity": 0.6022195219993591
+                },
+                {
+                    "chunk_id": "product_images_003",
+                    "content": "Listings without a required main image are suppressed\nwith the reason missing_image.",
+                    "document_id": "product_images",
+                    "chunk_index": 3,
+                    "character_count": 84,
+                    "source": "product_images.md",
+                    "section": "Suppression Criteria",
+                    "distance": 0.430438756942749,
+                    "similarity": 0.569561243057251
+                },
+                {
+                    "chunk_id": "product_images_004",
+                    "content": "1. Prepare an image that meets all requirements.\n2. Upload the image through the listing editor.\n3. Save and submit the listing for review.\n4. Allow up to 12 hours for image processing and reactivation.",
+                    "source": "product_images.md",
+                    "section": "Resolution Steps",
+                    "document_id": "product_images",
+                    "chunk_index": 4,
+                    "character_count": 202,
+                    "distance": 0.551339864730835,
+                    "similarity": 0.44866013526916504
+                }
+            ],
+            "precision": 0.3333333333333333,
+            "recall": 0.5,
+            "reciprocal_rank": 0.3333333333333333
+        },
+        {
+            "id": "Q006",
+            "question": "My listing is still inactive 12 hours after uploading an image. What should I do?",
+            "expected_source": "product_images.md",
+            "expected_sections": [
+                "Escalation"
+            ],
+            "retrieved_chunks": [
+                {
+                    "chunk_id": "product_images_005",
+                    "content": "If the listing remains inactive after 12 hours, contact\nmerchant support with the product ID and image URL.",
+                    "section": "Escalation",
+                    "source": "product_images.md",
+                    "document_id": "product_images",
+                    "character_count": 107,
+                    "chunk_index": 5,
+                    "distance": 0.327495276927948,
+                    "similarity": 0.672504723072052
+                },
+                {
+                    "chunk_id": "product_images_004",
+                    "content": "1. Prepare an image that meets all requirements.\n2. Upload the image through the listing editor.\n3. Save and submit the listing for review.\n4. Allow up to 12 hours for image processing and reactivation.",
+                    "document_id": "product_images",
+                    "chunk_index": 4,
+                    "source": "product_images.md",
+                    "section": "Resolution Steps",
+                    "character_count": 202,
+                    "distance": 0.4391832947731018,
+                    "similarity": 0.5608167052268982
+                },
+                {
+                    "chunk_id": "product_description_005",
+                    "content": "If the listing remains inactive after 24 hours, contact\nmerchant support with the product ID and updated description.",
+                    "section": "Escalation",
+                    "document_id": "product_description",
+                    "source": "product_description.md",
+                    "character_count": 117,
+                    "chunk_index": 5,
+                    "distance": 0.5409219264984131,
+                    "similarity": 0.4590780735015869
+                }
+            ],
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "Q007",
+            "question": "What information must a product description contain?",
+            "expected_source": "product_description.md",
+            "expected_sections": [
+                "Requirements"
+            ],
+            "retrieved_chunks": [
+                {
+                    "chunk_id": "product_description_002",
+                    "content": "- Product descriptions must contain at least 50 characters.\n- Descriptions must accurately explain product features.\n- Relevant dimensions, materials and specifications must\n  be included when applicable.\n- External website links and misleading claims are prohibited.",
+                    "section": "Requirements",
+                    "source": "product_description.md",
+                    "document_id": "product_description",
+                    "chunk_index": 2,
+                    "character_count": 267,
+                    "distance": 0.2645632028579712,
+                    "similarity": 0.7354367971420288
+                },
+                {
+                    "chunk_id": "product_description_001",
+                    "content": "# Product Description Policy",
+                    "character_count": 28,
+                    "chunk_index": 1,
+                    "section": "Introduction",
+                    "source": "product_description.md",
+                    "document_id": "product_description",
+                    "distance": 0.2819938659667969,
+                    "similarity": 0.7180061340332031
+                },
+                {
+                    "chunk_id": "product_title_002",
+                    "content": "- Product titles must contain between 10 and 150 characters.\n- Titles must accurately describe the product.\n- Titles must include the brand and product type when applicable.\n- Promotional phrases, excessive capitalization and special symbols are prohibited.",
+                    "document_id": "product_title",
+                    "section": "Requirements",
+                    "chunk_index": 2,
+                    "character_count": 257,
+                    "source": "product_title.md",
+                    "distance": 0.4274361729621887,
+                    "similarity": 0.5725638270378113
+                }
+            ],
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "Q008",
+            "question": "How can I fix a listing suppressed because of a missing product description?",
+            "expected_source": "product_description.md",
+            "expected_sections": [
+                "Requirements",
+                "Resolution Steps"
+            ],
+            "retrieved_chunks": [
+                {
+                    "chunk_id": "product_description_003",
+                    "content": "Listings without a valid product description are suppressed\nwith the reason missing_product_description.",
+                    "document_id": "product_description",
+                    "section": "Suppression Criteria",
+                    "chunk_index": 3,
+                    "character_count": 104,
+                    "source": "product_description.md",
+                    "distance": 0.2173597812652588,
+                    "similarity": 0.7826402187347412
+                },
+                {
+                    "chunk_id": "product_title_003",
+                    "content": "Listings are suppressed with the reason invalid_product_title\nwhen the title violates any of the requirements above.",
+                    "section": "Suppression Criteria",
+                    "character_count": 116,
+                    "document_id": "product_title",
+                    "source": "product_title.md",
+                    "chunk_index": 3,
+                    "distance": 0.42113637924194336,
+                    "similarity": 0.5788636207580566
+                },
+                {
+                    "chunk_id": "product_description_005",
+                    "content": "If the listing remains inactive after 24 hours, contact\nmerchant support with the product ID and updated description.",
+                    "source": "product_description.md",
+                    "section": "Escalation",
+                    "character_count": 117,
+                    "document_id": "product_description",
+                    "chunk_index": 5,
+                    "distance": 0.4250413775444031,
+                    "similarity": 0.5749586224555969
+                }
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "reciprocal_rank": 0.0
+        },
+        {
+            "id": "Q009",
+            "question": "Can I include external website links in my product description?",
+            "expected_source": "product_description.md",
+            "expected_sections": [
+                "Requirements"
+            ],
+            "retrieved_chunks": [
+                {
+                    "chunk_id": "product_description_002",
+                    "content": "- Product descriptions must contain at least 50 characters.\n- Descriptions must accurately explain product features.\n- Relevant dimensions, materials and specifications must\n  be included when applicable.\n- External website links and misleading claims are prohibited.",
+                    "document_id": "product_description",
+                    "source": "product_description.md",
+                    "character_count": 267,
+                    "section": "Requirements",
+                    "chunk_index": 2,
+                    "distance": 0.5474051833152771,
+                    "similarity": 0.4525948166847229
+                },
+                {
+                    "chunk_id": "product_description_001",
+                    "content": "# Product Description Policy",
+                    "chunk_index": 1,
+                    "character_count": 28,
+                    "section": "Introduction",
+                    "source": "product_description.md",
+                    "document_id": "product_description",
+                    "distance": 0.5757713317871094,
+                    "similarity": 0.4242286682128906
+                },
+                {
+                    "chunk_id": "product_images_002",
+                    "content": "- Every listing must contain at least one product image.\n- Images must be in JPEG or PNG format.\n- Images must be at least 1000 by 1000 pixels.\n- The main image must have a white background.\n- The product must occupy at least 80% of the main image.\n- Watermarks and promotional text are prohibited.",
+                    "source": "product_images.md",
+                    "character_count": 298,
+                    "document_id": "product_images",
+                    "section": "Requirements",
+                    "chunk_index": 2,
+                    "distance": 0.6639946699142456,
+                    "similarity": 0.3360053300857544
+                }
+            ],
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "Q010",
+            "question": "Can I sell dietary supplements on the marketplace?",
+            "expected_source": "restricted_products.md",
+            "expected_sections": [
+                "Requirements"
+            ],
+            "retrieved_chunks": [
+                {
+                    "chunk_id": "restricted_products_002",
+                    "content": "Certain product categories require additional approval\nbefore they can be listed on the marketplace.\n\nRestricted categories include:\n\n- Medical devices.\n- Dietary supplements.\n- Hazardous materials.\n- Age-restricted products.\n\nMerchants must provide applicable compliance certificates\nand regulatory documentation.",
+                    "character_count": 314,
+                    "source": "restricted_products.md",
+                    "document_id": "restricted_products",
+                    "chunk_index": 2,
+                    "section": "Requirements",
+                    "distance": 0.582796573638916,
+                    "similarity": 0.417203426361084
+                },
+                {
+                    "chunk_id": "restricted_products_001",
+                    "content": "# Restricted Products Policy",
+                    "section": "Introduction",
+                    "chunk_index": 1,
+                    "document_id": "restricted_products",
+                    "character_count": 28,
+                    "source": "restricted_products.md",
+                    "distance": 0.7244167923927307,
+                    "similarity": 0.2755832076072693
+                },
+                {
+                    "chunk_id": "restricted_products_005",
+                    "content": "If the approval request is rejected, review the rejection\nreason and provide the requested documentation.\n\nRestricted listings cannot be reactivated until approval\nhas been granted.",
+                    "character_count": 181,
+                    "source": "restricted_products.md",
+                    "section": "Escalation",
+                    "document_id": "restricted_products",
+                    "chunk_index": 5,
+                    "distance": 0.7814791202545166,
+                    "similarity": 0.2185208797454834
+                }
+            ],
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "Q011",
+            "question": "How can I reactivate a listing suppressed because it is a restricted product?",
+            "expected_source": "restricted_products.md",
+            "expected_sections": [
+                "Requirements",
+                "Resolution Steps"
+            ],
+            "retrieved_chunks": [
+                {
+                    "chunk_id": "restricted_products_005",
+                    "content": "If the approval request is rejected, review the rejection\nreason and provide the requested documentation.\n\nRestricted listings cannot be reactivated until approval\nhas been granted.",
+                    "character_count": 181,
+                    "source": "restricted_products.md",
+                    "document_id": "restricted_products",
+                    "section": "Escalation",
+                    "chunk_index": 5,
+                    "distance": 0.280389666557312,
+                    "similarity": 0.719610333442688
+                },
+                {
+                    "chunk_id": "restricted_products_003",
+                    "content": "Listings requiring additional approval are suppressed\nwith the reason restricted_product.",
+                    "character_count": 89,
+                    "section": "Suppression Criteria",
+                    "document_id": "restricted_products",
+                    "source": "restricted_products.md",
+                    "chunk_index": 3,
+                    "distance": 0.2937190532684326,
+                    "similarity": 0.7062809467315674
+                },
+                {
+                    "chunk_id": "restricted_products_001",
+                    "content": "# Restricted Products Policy",
+                    "chunk_index": 1,
+                    "document_id": "restricted_products",
+                    "character_count": 28,
+                    "source": "restricted_products.md",
+                    "section": "Introduction",
+                    "distance": 0.3936684727668762,
+                    "similarity": 0.6063315272331238
+                }
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "reciprocal_rank": 0.0
+        },
+        {
+            "id": "Q012",
+            "question": "Which product categories require additional approval?",
+            "expected_source": "restricted_products.md",
+            "expected_sections": [
+                "Requirements"
+            ],
+            "retrieved_chunks": [
+                {
+                    "chunk_id": "restricted_products_002",
+                    "content": "Certain product categories require additional approval\nbefore they can be listed on the marketplace.\n\nRestricted categories include:\n\n- Medical devices.\n- Dietary supplements.\n- Hazardous materials.\n- Age-restricted products.\n\nMerchants must provide applicable compliance certificates\nand regulatory documentation.",
+                    "section": "Requirements",
+                    "chunk_index": 2,
+                    "document_id": "restricted_products",
+                    "character_count": 314,
+                    "source": "restricted_products.md",
+                    "distance": 0.34266138076782227,
+                    "similarity": 0.6573386192321777
+                },
+                {
+                    "chunk_id": "restricted_products_003",
+                    "content": "Listings requiring additional approval are suppressed\nwith the reason restricted_product.",
+                    "source": "restricted_products.md",
+                    "document_id": "restricted_products",
+                    "character_count": 89,
+                    "chunk_index": 3,
+                    "section": "Suppression Criteria",
+                    "distance": 0.40604907274246216,
+                    "similarity": 0.5939509272575378
+                },
+                {
+                    "chunk_id": "restricted_products_005",
+                    "content": "If the approval request is rejected, review the rejection\nreason and provide the requested documentation.\n\nRestricted listings cannot be reactivated until approval\nhas been granted.",
+                    "section": "Escalation",
+                    "document_id": "restricted_products",
+                    "source": "restricted_products.md",
+                    "character_count": 181,
+                    "chunk_index": 5,
+                    "distance": 0.44606393575668335,
+                    "similarity": 0.5539360642433167
+                }
+            ],
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0
+        }
+    ]
+}

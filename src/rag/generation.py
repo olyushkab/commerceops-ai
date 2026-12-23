@@ -12,6 +12,13 @@ MODEL_NAME = os.getenv(
     "amazon.nova-lite-v1:0"
 )
 
+SUPPRESSION_POLICY_MAP = {
+    "invalid_product_title": "product_title.md",
+    "missing_image": "product_images.md",
+    "missing_product_description": "product_description.md",
+    "restricted_product": "restricted_products.md"
+}
+
 AWS_REGION = os.getenv(
     "AWS_REGION",
     "us-east-2"
@@ -99,8 +106,14 @@ def generate_answer(prompt: str) -> str:
 
     return answer
 
-def answer_question(question: str,model,top_k: int = 3,listing: dict | None = None) -> dict:
-    chunks = search_policies(question, model, top_k)
+def answer_question(
+    question: str,
+    model,
+    top_k: int = 3,
+    listing: dict | None = None,
+    source: str | None = None
+) -> dict:
+    chunks = search_policies(question, model, top_k, source=source)
     if not chunks:
         return {
             "question": question,
@@ -139,22 +152,31 @@ def diagnose_listing(product_id: str, model) -> dict:
     if listing["listing_status"] == "active":
         return {
             "product_id": product_id,
-            "answer": "Your listing is currently active.",
+            "listing": listing,
+            "answer": "The listing is active.",
             "sources": []
         }
 
-    reason = listing["suppression_reason"].replace("_", " ")
+    suppression_reason = listing["suppression_reason"]
+
+    # Identify the relevant policy
+    source = SUPPRESSION_POLICY_MAP.get(suppression_reason)
+
+    reason = suppression_reason.replace("_", " ")
 
     question = (
         f"Why is product {product_id} inactive due to "
         f"{reason}, and how can the merchant reactivate it?"
     )
 
+    # Generate an answer using metadata filtering
     result = answer_question(
-        question=question,
-        model=model,
-        listing=listing
-    )
+        question,
+        model,
+        top_k=4,
+        listing=listing,
+        source=source
+        )
 
     result["product_id"] = product_id
     result["listing"] = listing

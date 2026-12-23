@@ -52,6 +52,10 @@ def get_collection_count() -> int:
     collection = get_collection()
     return collection.count()
 
+def reset_collection():
+    client = get_client()
+    client.delete_collection(name=COLLECTION_NAME)
+
 if __name__ == "__main__":
     model = load_embedding_model()
     chunks = build_chunks("data/policies")
