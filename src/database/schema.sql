@@ -44,8 +44,21 @@ CREATE TABLE listings (
     )
 );
 
--- Grant the application user access to the public schema
+CREATE TABLE IF NOT EXISTS investigations (
+    investigation_id BIGSERIAL PRIMARY KEY,
+    shipment_id TEXT NOT NULL
+        REFERENCES shipments(shipment_id),
+    quantity_missing INTEGER NOT NULL
+        CHECK (quantity_missing > 0),
+    status VARCHAR(20) NOT NULL DEFAULT 'submitted',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (shipment_id)
+);
+
 GRANT USAGE ON SCHEMA public TO commerceops_app;
 
--- Allow the application user to read and insert data
-GRANT SELECT, INSERT ON ALL TABLES IN SCHEMA public TO commerceops_app;
+GRANT SELECT, INSERT ON ALL TABLES
+IN SCHEMA public TO commerceops_app;
+
+GRANT USAGE ON SEQUENCE investigations_investigation_id_seq
+TO commerceops_app;

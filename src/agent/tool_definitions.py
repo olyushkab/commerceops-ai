@@ -84,3 +84,26 @@ TOOL_DEFINITIONS = [
         }
     }
 ]
+
+INVESTIGATION_TOOL = {
+    "toolSpec": {
+        "name": "submit_investigation",
+        "description": (
+            "Request a missing inventory investigation for a shipment. "
+            "Use only when the merchant requests an investigation. "
+            "Submission requires human approval."
+        ),
+        "inputSchema": {
+            "json": {
+                "type": "object",
+                "properties": {
+                    "shipment_id": {
+                        "type": "string",
+                        "description": "The shipment identifier."
+                    }
+                },
+                "required": ["shipment_id"]
+            }
+        }
+    }
+}
