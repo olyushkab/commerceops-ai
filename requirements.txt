@@ -12,3 +12,4 @@ sentence-transformers
 chromadb
 boto3
 botocore[crt]
+mcp[cli]>=2.4.1,<3

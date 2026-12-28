@@ -1,5 +1,9 @@
 import operator
 
+import asyncio
+
+from src.mcp.client import MCPToolClient
+from src.mcp.schema_converter import convert_all_tools
 from typing import TypedDict, Annotated
 
 from langgraph.graph import StateGraph, START, END
@@ -28,6 +32,23 @@ class GraphAgent:
 
     def __init__(self):
         self.registry = ToolRegistry()
+        self.mcp_client = MCPToolClient()
+
+        mcp_tools = asyncio.run(
+            self.mcp_client.discover_tools()
+        )
+
+        self.mcp_tool_names = {
+            tool.name for tool in mcp_tools
+        }
+
+        self.mcp_tool_definitions = convert_all_tools(mcp_tools)
+
+        self.native_tool_definitions = [
+            tool for tool in TOOL_DEFINITIONS
+            if tool["toolSpec"]["name"] == "diagnose_listing"
+        ] + [INVESTIGATION_TOOL]
+
         self.checkpointer = InMemorySaver()
         self.graph = self.build_graph()
 
@@ -46,14 +67,19 @@ class GraphAgent:
                     "Never claim an investigation was submitted "
                     "unless the tool confirms it. "
                     "Respect rejected investigation requests. "
-                    "If an investigation is rejected, do not retry "
-                    "the submission within the same request."
+                    "If an investigation is rejected, explicitly state "
+                    "that it was NOT submitted. Never say an investigation "
+                    "was submitted unless the tool confirms successful submission. "
+                    "Do not retry a rejected submission."
                 )
             }],
             messages=state["messages"],
             toolConfig={
-                "tools": TOOL_DEFINITIONS + [INVESTIGATION_TOOL]
-            },
+                "tools": (
+                    self.mcp_tool_definitions
+                    + self.native_tool_definitions
+                    )
+                },
             inferenceConfig={
                 "temperature": 0.1,
                 "maxTokens": 1000
@@ -139,10 +165,20 @@ class GraphAgent:
             else:
 
                 try:
-                    result = self.registry.execute_tool(
-                        tool_name,
-                        arguments
-                    )
+                    if tool_name in self.mcp_tool_names:
+                         result = asyncio.run(
+                            self.mcp_client.execute_tool(
+                                tool_name,
+                                arguments
+                            )
+                        )
+                    elif tool_name == "diagnose_listing":
+                        result = self.registry.execute_tool(
+                            tool_name,
+                            arguments
+                        )
+                    else:
+                        raise ValueError(f"Unknown tool: {tool_name}")
 
                     status = "success"
 
@@ -288,8 +324,8 @@ if __name__ == "__main__":
     thread_id = "investigation_001"
 
     result = agent.run(
-        "Investigate the missing inventory from shipment SHP020 "
-        "and submit an investigation request.",
+     "Calculate how many units are missing from shipment "
+     "SHP020 and submit an investigation request.",
         thread_id=thread_id
     )
 
