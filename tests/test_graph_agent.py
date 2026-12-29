@@ -64,7 +64,11 @@ def setup_agent():
             }
         ]
 
-        yield GraphAgent(), submit
+        with patch.dict(
+            "os.environ",
+            {"MERCHANT_API_KEYS": '{"M001": "test-key"}'}
+        ):
+            yield GraphAgent(api_key="test-key"), submit
 
 
 def test_pause_before_approval(setup_agent):
@@ -96,6 +100,7 @@ def test_rejection_prevents_submission(setup_agent):
 
     assert not result.get("__interrupt__")
     submit.assert_not_called()
+    assert "No investigation was submitted" in result["final_answer"]
 
 
 def test_approval_allows_submission(setup_agent):

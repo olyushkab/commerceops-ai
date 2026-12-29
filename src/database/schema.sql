@@ -57,8 +57,9 @@ CREATE TABLE IF NOT EXISTS investigations (
 
 GRANT USAGE ON SCHEMA public TO commerceops_app;
 
-GRANT SELECT, INSERT ON ALL TABLES
+GRANT SELECT ON ALL TABLES
 IN SCHEMA public TO commerceops_app;
 
 GRANT USAGE ON SEQUENCE investigations_investigation_id_seq
 TO commerceops_app;
+GRANT INSERT ON investigations TO commerceops_app;

@@ -1,3 +1,4 @@
+import os
 import asyncio
 import sys
 import json
@@ -8,10 +9,14 @@ from mcp import Client, StdioServerParameters
 
 class MCPToolClient:
 
-    def __init__(self):
+    def __init__(self, api_key: str = ''):
         self.server_params = StdioServerParameters(
             command=sys.executable,
-            args=["-m", "src.mcp.server"]
+            args=["-m", "src.mcp.server"],
+            env={
+                **os.environ,
+                "COMMERCEOPS_SESSION_KEY": api_key
+            },
         )
 
     async def discover_tools(self):

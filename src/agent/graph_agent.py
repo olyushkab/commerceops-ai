@@ -1,4 +1,19 @@
 import operator
+import hashlib
+
+from src.security.validation import (
+    validate_question,
+    validate_id,
+    TOOL_ARGUMENTS,
+)
+from src.security.guardrails import (
+    screen_input,
+    validate_output,
+    investigation_response,
+    SECURITY_PROMPT,
+)
+from src.security.auth import authorize_tool, authenticate
+from src.security.audit import audit_event
 
 import asyncio
 
@@ -26,17 +41,27 @@ class AgentState(TypedDict):
     messages: Annotated[list, operator.add]
     stop_reason: str
     final_answer: str
+    investigation_result: dict
 
 
 class GraphAgent:
 
-    def __init__(self):
+    def __init__(self, api_key: str):
+        self.merchant_id = authenticate(api_key)
         self.registry = ToolRegistry()
-        self.mcp_client = MCPToolClient()
+        self.mcp_client = MCPToolClient(api_key=api_key)
 
         mcp_tools = asyncio.run(
             self.mcp_client.discover_tools()
         )
+
+        mcp_tools = [
+            tool for tool in mcp_tools
+            if tool.name in TOOL_ARGUMENTS
+            and tool.name not in {
+                "submit_investigation", "diagnose_listing"
+            }
+        ]
 
         self.mcp_tool_names = {
             tool.name for tool in mcp_tools
@@ -59,7 +84,7 @@ class GraphAgent:
         response = client.converse(
             modelId=MODEL_NAME,
             system=[{
-                "text": SYSTEM_PROMPT + (
+                "text": SYSTEM_PROMPT + SECURITY_PROMPT + (
                     "\nWhen the merchant explicitly requests an investigation, "
                     "call the submit_investigation tool. "
                     "Do not ask for confirmation in a text response. "
@@ -114,6 +139,13 @@ class GraphAgent:
             "message": "Approve this investigation?"
         })
 
+        audit_event(
+            "human_approval",
+            self.merchant_id,
+            "submit_investigation",
+            "approved" if decision is True else "rejected"
+        )
+
         if decision is not True:
             return {
                 "status": "rejected",
@@ -124,7 +156,12 @@ class GraphAgent:
             return submit_investigation(shipment_id)
 
         except Exception as error:
-            print(f"Investigation submission failed: {error}")
+            audit_event(
+                "investigation_failure",
+                self.merchant_id,
+                "submit_investigation",
+                "error"
+            )
 
             return {
                 "status": "error",
@@ -135,6 +172,7 @@ class GraphAgent:
 
         assistant_message = state["messages"][-1]
         tool_results = []
+        action_result = state.get("investigation_result", {})
 
         for block in assistant_message["content"]:
 
@@ -147,52 +185,73 @@ class GraphAgent:
             arguments = tool_use["input"]
             tool_use_id = tool_use["toolUseId"]
 
-            print(f"Executing tool: {tool_name}")
-            print(f"Arguments: {arguments}")
-
-            if tool_name == "submit_investigation":
-
-                result = self.approve_investigation(
-                    arguments["shipment_id"]
+            try:
+                authorize_tool(
+                    self.merchant_id,
+                    tool_name,
+                    arguments
                 )
-
-                status = (
-                    "error"
-                    if result["status"] == "error"
-                    else "success"
+            except Exception:
+                audit_event(
+                    "authorization",
+                    self.merchant_id,
+                    tool_name,
+                    "denied"
                 )
-
+                result = {"status": "error",
+                          "message": "Tool access denied."}
+                status = "error"
             else:
+                audit_event(
+                    "authorization",
+                    self.merchant_id,
+                    tool_name,
+                    "allowed"
+                )
 
-                try:
-                    if tool_name in self.mcp_tool_names:
-                         result = asyncio.run(
-                            self.mcp_client.execute_tool(
-                                tool_name,
-                                arguments
-                            )
-                        )
-                    elif tool_name == "diagnose_listing":
-                        result = self.registry.execute_tool(
-                            tool_name,
-                            arguments
-                        )
+                if tool_name == "submit_investigation":
+                    if action_result:
+                        result = {
+                            "status": "error",
+                            "message": "Only one investigation attempt is allowed per request."
+                        }
                     else:
-                        raise ValueError(f"Unknown tool: {tool_name}")
+                        result = self.approve_investigation(
+                            arguments["shipment_id"]
+                        )
+                        action_result = result
 
-                    status = "success"
+                    status = (
+                        "success"
+                        if result.get("status") == "submitted"
+                        else "error"
+                    )
+                else:
+                    try:
+                        if tool_name in self.mcp_tool_names:
+                            result = asyncio.run(
+                                self.mcp_client.execute_tool(
+                                    tool_name, arguments
+                                )
+                            )
+                        elif tool_name == "diagnose_listing":
+                            result = self.registry.execute_tool(
+                                tool_name, arguments
+                            )
+                        else:
+                            raise PermissionError("Tool not allowed.")
 
-                except Exception as error:
+                        status = "success"
+                    except Exception:
+                        result = {"error": "Tool execution failed."}
+                        status = "error"
 
-                    print(f"Tool execution failed: {error}")
-
-                    result = {
-                        "error": "Unable to execute the requested tool."
-                    }
-
-                    status = "error"
-
-            print(f"Tool result: {result}")
+            audit_event(
+                "tool_execution",
+                self.merchant_id,
+                tool_name,
+                status
+            )
 
             tool_results.append({
                 "toolResult": {
@@ -214,6 +273,7 @@ class GraphAgent:
             )
 
         return {
+            "investigation_result": action_result,
             "messages": [
                 {
                     "role": "user",
@@ -232,11 +292,14 @@ class GraphAgent:
             if "text" in block
         )
 
-        return {
-            "final_answer": Agent.clean_response(
-                self, final_answer
-            )
-        }
+        action_result = state.get("investigation_result")
+
+        if action_result:
+            final_answer = investigation_response(action_result)
+        else:
+            final_answer = Agent.clean_response(self, final_answer)
+
+        return {"final_answer": validate_output(final_answer)}
 
     def route_after_llm(self, state: AgentState) -> str:
 
@@ -283,14 +346,32 @@ class GraphAgent:
 
         return {
             "configurable": {
-                "thread_id": thread_id
+                "thread_id": hashlib.sha256(
+                    f"{self.merchant_id}:{thread_id}".encode()
+                ).hexdigest()
             },
             "recursion_limit": 20
         }
 
     def run(self, question: str, thread_id: str) -> dict:
 
+        question = validate_question(question)
+        screen_input(question)
+
+        snapshot = self.graph.get_state(
+            self.get_config(thread_id)
+        )
+        if snapshot.next:
+            raise ValueError("A request is awaiting completion.")
+
+        audit_event(
+            "agent_request",
+            self.merchant_id,
+            status="accepted"
+        )
+
         initial_state = {
+            "investigation_result": {},
             "messages": [
                 {
                     "role": "user",
@@ -311,6 +392,12 @@ class GraphAgent:
         if type(approved) is not bool:
             raise ValueError("Approval must be a boolean.")
 
+        snapshot = self.graph.get_state(
+            self.get_config(thread_id)
+        )
+        if not any(task.interrupts for task in snapshot.tasks):
+            raise ValueError("No pending approval.")
+
         return self.graph.invoke(
             Command(resume=approved),
             config=self.get_config(thread_id)
@@ -319,7 +406,11 @@ class GraphAgent:
 
 if __name__ == "__main__":
 
-    agent = GraphAgent()
+    from getpass import getpass
+
+    agent = GraphAgent(
+        api_key=getpass("Merchant API key: ")
+    )
 
     thread_id = "investigation_001"
 

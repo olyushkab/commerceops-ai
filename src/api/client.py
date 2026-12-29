@@ -1,10 +1,23 @@
 import requests
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 BASE_URL = "http://127.0.0.1:8000"
 
 def execute_request(endpoint: str):
     url = f"{BASE_URL}{endpoint}"
-    response = requests.get(url, timeout=10)
+    api_key = os.getenv("COMMERCEOPS_SESSION_KEY", "")
+
+    if not api_key:
+        raise PermissionError("Merchant API key required.")
+
+    response = requests.get(
+        url,
+        headers={"X-API-Key": api_key},
+        timeout=10
+    )
     response.raise_for_status()
     return response.json()
 
